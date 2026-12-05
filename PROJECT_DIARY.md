@@ -2,14 +2,24 @@
 
 A running record of progress, decisions, and the next step. Dates use America/Los_Angeles. Earlier entries were reconstructed from the project conversation and Git history; commit dates may differ from when work began.
 
-## Current position — November 24, 2026
+## Current position — December 1, 2026
 
 - **Working sample:** 68 eligible track entries from the original 100 EDM search results, released January 1–September 1, 2026, inclusive. No missing or repeated ISRCs within the filtered sample; 143 artist credits represent 133 unique artist IDs.
 - **Stream collection:** Playwright retrieved numerical counts for all 68 pilot tracks, with no missing counts. The latest function reuses one browser, saves after each attempt, and remembers the active session across kernel restarts. Resuming skips saved failures as well as successes.
 - **Pilot results:** No counts below 1,000; three below 50,000, including one below 5,000. Minimum 3,413; median 615,952.5; maximum 20,421,592. The largest plotted group is 100,000–500,000 streams (27 tracks), which is a frequency range, not the mean.
 - **Working tables:** Original metadata and artist tables remain available. `edm_2026_pilot_collection_df` supplies the 68 URLs; `edm_2026_pilot_observations_df` holds track identities, artist names, search genre, counts, UTC timestamps, and statuses. Progress CSVs retain collected observations.
-- **Next step:** Revisit track discovery and investigate subgenre search support. A below-5,000 threshold is under consideration, not an adopted replacement for the original below-1,000 question.
-- **Still unresolved:** Search coverage and sample representativeness, interpretation of blank counts, and reliability beyond this pilot. Low stream counts alone do not establish underexposure; `search_genre` records the query rather than a verified track classification.
+- **Next step:** Confirm Playwright is available in the notebook environment, then run the Beatport chart-opening test in section 15. Check whether ranked tracks or an access-check/error page appears before writing extraction code. No Beatport chart dataset has been collected yet.
+- **Current direction:** Test Beatport genre-chart discovery followed by Spotify recording matching. A possible study compares Beatport sales rank with Spotify all-time streams; a discovery app or reusable API remains a potential product, not a finalized implementation plan.
+- **Still unresolved:** Suitable and permitted data access, matching reliability, interpretation of blank counts, and coverage beyond the pilot. Chart rank is not a sales quantity, and release age affects cumulative streams. The original below-1,000 threshold remains unchanged; a below-5,000 threshold is only exploratory.
+
+## December 1, 2026 — Genre-search limitations and Beatport discovery tests
+
+- Revisited the portfolio direction: retain the notebook as the research foundation for a possible DJ discovery app or reusable data API. Discussed rule-based filtering and ranking as alternatives to model training; data-access permissions and a useful discovery source still need validation before building the larger system.
+- Obtained a fresh Spotify client-credentials token and tested genre/year searches in the US market. Minimal-techno and hard-techno searches returned tracks without a year filter but no reported 2026 matches. Minimal techno returned older releases in wider ranges but no reported 2025–2026 matches; artist-based search for Charlotte de Witte did retrieve a 2026 release. These results do not establish deliberate hiding or genre removal.
+- Added notebook section 14 to document the query tests and evidence limitations. A subsequent 2024-only minimal-techno query returned **5 tracks, not 10**: `limit=10` was the requested maximum. All five were compilation entries with distinct track IDs and ISRCs. The broader 2024 techno query reported **56 matches**, while raw techno returned none; these are query totals, not genre release totals.
+- Explored separating genre discovery from Spotify measurement using Beatport. The first “Force Majeure” candidate appeared to be a future preorder and was not confirmed as a match. “Code Dub” by Tom Rotzki produced one Spotify candidate matching artist, title, November 27 release date, and approximately 6:11 duration. Spotify ID: `4xtBRgO8hhR42fgmtLqKiG`; ISRC: `NL3M12640739`. Beatport’s ISRC was not compared, and no stream count was recorded for this example.
+- Proposed comparing the Beatport **Techno (Raw / Deep / Hypnotic) Top 100** with Spotify counts. This creates a defined chart sample for studying sales rank versus streaming exposure, not a representative sample of all techno. Beatport rank does not disclose sales quantities, and its current chart and Spotify all-time counts describe different time frames.
+- Began section 15 and supplied a small Playwright test to open the chart, print its HTTP status and title, and allow visual inspection. The research tool received a 403 response; browser access and chart extraction were not yet demonstrated. Ended at checking the notebook’s Playwright installation/import before running the test. No new packages or successful chart collection were confirmed in the session.
 
 ## November 24, 2026 — Automated collection, progress saving, and pilot analysis
 
