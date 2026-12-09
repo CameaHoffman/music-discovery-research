@@ -2,15 +2,30 @@
 
 A running record of progress, decisions, and the next step. Dates use America/Los_Angeles. Earlier entries were reconstructed from the project conversation and Git history; commit dates may differ from when work began.
 
-## Current position — December 1, 2026
+## Current position — December 8, 2026
 
 - **Working sample:** 68 eligible track entries from the original 100 EDM search results, released January 1–September 1, 2026, inclusive. No missing or repeated ISRCs within the filtered sample; 143 artist credits represent 133 unique artist IDs.
 - **Stream collection:** Playwright retrieved numerical counts for all 68 pilot tracks, with no missing counts. The latest function reuses one browser, saves after each attempt, and remembers the active session across kernel restarts. Resuming skips saved failures as well as successes.
 - **Pilot results:** No counts below 1,000; three below 50,000, including one below 5,000. Minimum 3,413; median 615,952.5; maximum 20,421,592. The largest plotted group is 100,000–500,000 streams (27 tracks), which is a frequency range, not the mean.
 - **Working tables:** Original metadata and artist tables remain available. `edm_2026_pilot_collection_df` supplies the 68 URLs; `edm_2026_pilot_observations_df` holds track identities, artist names, search genre, counts, UTC timestamps, and statuses. Progress CSVs retain collected observations.
-- **Next step:** Confirm Playwright is available in the notebook environment, then run the Beatport chart-opening test in section 15. Check whether ranked tracks or an access-check/error page appears before writing extraction code. No Beatport chart dataset has been collected yet.
+- **Beatport test:** Five complete chart records with ranks 1–5 are saved in the notebook output. The function reads metadata within each row and waits for the fifth row before extracting. Earlier testing required manual human verification; unattended access is not established.
+- **Next step:** Build a separate full-chart collection function, keeping the five-track test intact. Add observation timestamps, preserve partial results, and verify 100 unique track URLs and ranks 1–100 before declaring the chart complete. Full-chart collection and Spotify matching of these five records are not yet tested.
 - **Current direction:** Test Beatport genre-chart discovery followed by Spotify recording matching. A possible study compares Beatport sales rank with Spotify all-time streams; a discovery app or reusable API remains a potential product, not a finalized implementation plan.
 - **Still unresolved:** Suitable and permitted data access, matching reliability, interpretation of blank counts, and coverage beyond the pilot. Chart rank is not a sales quantity, and release age affects cumulative streams. The original below-1,000 threshold remains unchanged; a below-5,000 threshold is only exploratory.
+
+## December 8, 2026 — Successful five-track metadata test
+
+- Reviewed the saved extraction function: its initial navigation allowed 60 seconds, but it waited only 15 seconds for the first row before reading the available rows. Changed the row wait to allow up to 60 seconds for the fifth matching row to be attached; this is a readiness check, not a fixed one-minute pause.
+- Confirmed the notebook output contains five complete records with ranks 1–5: “Force Majeure,” “Burning Sky,” “Dārin,” “Crusher Wheels,” and “Wisdom To The Wise” (Joris Voorn Remix). Verified duration conversions of 297, 304, 352, 300, and 291 seconds respectively.
+- Added a conclusion to section 15 distinguishing successful five-row extraction from unverified full-chart and unattended collection. The saved test call displays the returned list; assignment to `beatport_test_tracks` was suggested for subsequent dataframe creation, not confirmed as implemented.
+- Agreed to preserve this test and next build a separate full-chart function with timestamps, completeness checks, and partial-result saving. No 100-track collection or new Spotify matching was performed in this session.
+
+## December 6, 2026 — Track-row inspection and expanded extraction
+
+- Extended the Beatport access test to extract title, version, and URL. Inspected artist and duration HTML, then obtained the shared row container so fields could be read from the same track rather than matched by separate page-wide lists.
+- The supplied row identified “Force Majeure” as credited to Chlär and Primal Instinct Records, released October 30, 2026, with duration 4:57. This corrected the earlier search-result association of that URL with SAMA and a future preorder; the actual chart HTML is the stronger evidence.
+- Expanded the function to return chart rank, title, version, all displayed artist credits, label, genre, release date, duration text, duration in seconds, and Beatport URL. The run returned two complete records despite the intended five-record test.
+- Manual human-verification prompts interrupted the process. Recorded that collection was human-assisted and that a partial chart must not be treated as a complete or empty dataset. Proposed waiting for five rows before extraction; the successful revised test followed on December 8.
 
 ## December 1, 2026 — Genre-search limitations and Beatport discovery tests
 
